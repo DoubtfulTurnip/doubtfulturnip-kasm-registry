@@ -1,6 +1,5 @@
 1.0
 1.1
-chore_renovate
 claude_fix-build-loop-stray-public
 claude_fix-cicd-lockfile-and-per-branch-deps
 claude_serene-archimedes-ybhx5k
