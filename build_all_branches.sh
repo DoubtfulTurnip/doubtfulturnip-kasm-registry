@@ -14,8 +14,8 @@ touch base/.nojekyll
 # pinned to an older Next.js release) must not block publishing the rest.
 echo "All branches:"
 git fetch --all
-echo "$(git branch --remotes --format '%(refname:lstrip=3)' | grep -Ev '^(HEAD|develop|gh-pages)$')"
-for BRANCH in $(git branch --remotes --format '%(refname:lstrip=3)' | grep -Ev '^(HEAD|develop|gh-pages)$'); do
+echo "$(git branch --remotes --format '%(refname:lstrip=3)' | grep -Ev '^(HEAD|develop|gh-pages)$|^(renovate|dependabot|depfu)/')"
+for BRANCH in $(git branch --remotes --format '%(refname:lstrip=3)' | grep -Ev '^(HEAD|develop|gh-pages)$|^(renovate|dependabot|depfu)/'); do
     SANITIZED_BRANCH="$(echo "$BRANCH" | sed 's/\//_/g')"
     echo "$SANITIZED_BRANCH" >> base/versions.txt
     git checkout -f "$BRANCH"

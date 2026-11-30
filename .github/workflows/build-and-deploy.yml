@@ -32,10 +32,18 @@ jobs:
         working-directory: site
 
       # Have to run processing first so list.json exists before the site is built for each branch
+      - name: Verify update branch
+        if: startsWith(github.ref_name, 'renovate/') || startsWith(github.ref_name, 'dependabot/')
+        run: |
+          node processing
+          npm run deploy --prefix site
+
       - name: Build registry
+        if: ${{ !(startsWith(github.ref_name, 'renovate/') || startsWith(github.ref_name, 'dependabot/')) }}
         run: ./build_all_branches.sh
 
       - name: Deploy
+        if: ${{ !(startsWith(github.ref_name, 'renovate/') || startsWith(github.ref_name, 'dependabot/')) }}
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
