@@ -7,7 +7,7 @@ on:
 
 jobs:
   pr_agent:
-    uses: DoubtfulTurnip/.github/.github/workflows/pr-agent.yml@main
+    uses: DoubtfulTurnip/.github/.github/workflows/pr-agent.yml@f99aa14d925785a82846c72b7531c07e4aa3a83f # main
     permissions:
       issues: write
       pull-requests: write
