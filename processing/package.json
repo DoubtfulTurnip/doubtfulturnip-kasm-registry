@@ -13,5 +13,10 @@
   "devDependencies": {
     "folder-hash": "4.1.4",
     "glob": "14.0.7"
+  },
+  "overrides": {
+    "folder-hash": {
+      "minimatch": "11.0.10"
+    }
   }
 }
