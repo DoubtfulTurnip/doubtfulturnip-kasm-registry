@@ -8,6 +8,6 @@ on:
 
 jobs:
   dependency-track:
-    uses: DoubtfulTurnip/.github/.github/workflows/dependency-track-sbom.yml@f99aa14d925785a82846c72b7531c07e4aa3a83f # main
+    uses: DoubtfulTurnip/.github/.github/workflows/dependency-track-sbom.yml@f55f7663f6d11303c7a9e3d2b0a6a9bff8251d3a # main
     secrets:
       dependencytrack-api-key: ${{ secrets.DEPENDENCYTRACK_API_KEY }}
