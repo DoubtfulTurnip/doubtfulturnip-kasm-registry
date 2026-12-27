@@ -68,6 +68,8 @@ docker pull ghcr.io/doubtfulturnip/<image-name>:latest
 
 ---
 
+For deliberate source-only releases, see the [release checklist](RELEASING.md). The registry uses a Kasm schema branch and separate image compatibility tags, not a versioned application release.
+
 ## Build Your Own
 
 Source Dockerfiles and GitHub Actions workflows are in the companion repository:
