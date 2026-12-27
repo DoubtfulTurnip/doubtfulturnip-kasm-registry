@@ -1,12 +1,18 @@
 # DoubtfulTurnip Kasm Workspaces Registry
 
+[![Registry build](https://github.com/DoubtfulTurnip/doubtfulturnip-kasm-registry/actions/workflows/build-and-deploy.yml/badge.svg?branch=1.1)](https://github.com/DoubtfulTurnip/doubtfulturnip-kasm-registry/actions/workflows/build-and-deploy.yml) [![Kasm 1.19.x](https://img.shields.io/badge/Kasm-1.19.x-blue)](https://doubtfulturnip.github.io/doubtfulturnip-kasm-registry/)
+
+**[Quick start](#add-this-registry-to-kasm) · [Available workspaces](#available-workspaces) · [Image hosting](#image-hosting) · [Build your own](#build-your-own) · [Security and privacy](#security-and-privacy) · [Upstream projects and licences](#upstream-projects--licences)**
+
 A third-party [Kasm Workspaces](https://www.kasmweb.com/) registry focused on **security research, OSINT, and forensics tooling** — all packaged as browser-accessible workspaces with no local installation required.
 
-Images are automatically built weekly and hosted on the GitHub Container Registry (GHCR). Source Dockerfiles live in [DoubtfulTurnip/kasm-custom-images](https://github.com/DoubtfulTurnip/kasm-custom-images).
+Images are built by the companion image repository and hosted on the GitHub Container Registry (GHCR). Source Dockerfiles live in [DoubtfulTurnip/kasm-custom-images](https://github.com/DoubtfulTurnip/kasm-custom-images).
 
 ---
 
 ## Add This Registry to Kasm
+
+Requirements: Kasm Workspaces 1.19.x, an amd64 host and administrator access.
 
 1. In your Kasm instance go to **Admin → Workspaces → Workspaces Registry**
 2. Click **Add new**
@@ -36,7 +42,7 @@ All workspaces target **Kasm 1.19.x** and **amd64** architecture. Images are hos
 
 | Workspace | Description | Image |
 |-----------|-------------|-------|
-| **Takajō Forensics** | Windows EVTX analysis combining Hayabusa v3.9.0, Takajō v2.16.1, and Chainsaw v2.16.0. Drop EVTX files onto the desktop — reports and an HTML ATT&CK timeline generate automatically. | `ghcr.io/doubtfulturnip/takajo-kasm` |
+| **Takajō Forensics** | Windows EVTX analysis combining Hayabusa, Takajō and Chainsaw. Drop EVTX files onto the desktop — reports and an HTML ATT&CK timeline generate automatically. | `ghcr.io/doubtfulturnip/takajo-kasm` |
 
 ### OSINT
 
@@ -44,14 +50,14 @@ All workspaces target **Kasm 1.19.x** and **amd64** architecture. Images are hos
 |-----------|-------------|-------|
 | **Sherlock** | Streamlit WebUI for Sherlock — finds usernames across hundreds of social networks for OSINT investigations. Includes Tor support. | `ghcr.io/doubtfulturnip/sherlockwebui-kasm` |
 | **Social Analyzer** | Analyzes and finds a person's presence across 300+ social media and online platforms. Runs the Social Analyzer app image via Docker-in-Docker at runtime. | `ghcr.io/doubtfulturnip/socialanalyzer-kasm` |
-| **Web-Check** | Deep-dive OSINT for any website running as a Firefox kiosk. Uncovers attack surfaces, DNS records, security headers, server architecture, and tech stack. Built on web-check v2.1.0. | `ghcr.io/doubtfulturnip/webcheck-kasm` |
+| **Web-Check** | Deep-dive OSINT for any website running as a Firefox kiosk. Uncovers attack surfaces, DNS records, security headers, server architecture, and tech stack.  | `ghcr.io/doubtfulturnip/webcheck-kasm` |
 | **TruffleHog** | Scans for secrets and leaked credentials (800+ types) in local filesystems or Git repositories. Includes Gobuster for directory scanning. Streamlit WebUI with offline wordlist support. | `ghcr.io/doubtfulturnip/trufflehog-kasm` |
 
 ---
 
 ## Image Hosting
 
-All workspaces are built and pushed to **GitHub Container Registry (GHCR)** via GitHub Actions. Builds trigger on every push to `main` and on a weekly schedule to pick up upstream application updates.
+All workspaces are built and pushed to **GitHub Container Registry (GHCR)** via GitHub Actions. Per-workspace builds run on matching source changes, schedules or manual dispatch. Upstream version checks run in the companion source repository. The registry references Kasm compatibility tag `1.19.0`; published tags are mutable, so use image digests when reproducibility is required.
 
 To pull an image manually:
 ```
@@ -68,14 +74,18 @@ Source Dockerfiles and GitHub Actions workflows are in the companion repository:
 
 ---
 
+## Security and privacy
+
+BloodHound, Epagneul, Slasher and Social Analyzer request privileged containers for Docker-in-Docker. Deploy these only on trusted, isolated hosts. External services may receive investigation data; review their terms and what is transmitted before scanning. Never expose personal data or credentials in public issues. Use the workspaces only for authorised investigations.
+
 ## Upstream Projects & Licences
 
-This registry packages the following open-source tools as Kasm workspaces. All original software remains the property of its respective authors; only the Kasm packaging layer is provided here.
+This registry packages the following third-party tools as Kasm workspaces. All original software remains the property of its respective authors; only the Kasm packaging layer is provided here.
 
 | Tool | Author / Organisation | Licence | Source |
 |------|-----------------------|---------|--------|
 | BloodHound CE | SpecterOps | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) | [github.com/SpecterOps/BloodHound](https://github.com/SpecterOps/BloodHound) |
-| Epagneul | jurelou | No licence declared — all rights reserved | [github.com/jurelou/epagneul](https://github.com/jurelou/epagneul) |
+| Epagneul | jurelou | No licence declared; verify permission before redistribution | [github.com/jurelou/epagneul](https://github.com/jurelou/epagneul) |
 | Sherlock | Sherlock Project | [MIT](https://opensource.org/licenses/MIT) | [github.com/sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) |
 | Slasher | Hexastrike | [MIT](https://opensource.org/licenses/MIT) | [github.com/Hexastrike/Slasher](https://github.com/Hexastrike/Slasher) |
 | Social Analyzer | qeeqbox | [AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) | [github.com/qeeqbox/social-analyzer](https://github.com/qeeqbox/social-analyzer) |
@@ -85,14 +95,9 @@ This registry packages the following open-source tools as Kasm workspaces. All o
 | TruffleHog | Truffle Security | [AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) | [github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) |
 | Web-Check | Alicia Sykes (Lissy93) | [MIT](https://opensource.org/licenses/MIT) | [github.com/Lissy93/web-check](https://github.com/Lissy93/web-check) |
 
-### Copyleft Notices
+### Licence notices
 
-Several packaged tools use the **GNU Affero General Public License v3 (AGPL v3)** or **GPL v3**. These licences require that:
-
-- The full licence text and a link to the original source code are made available to users.
-- Any modifications to the covered software are released under the same licence.
-
-The Kasm workspace images **do not modify** any of the AGPL/GPL-covered tools; they only install them into a container environment. The original, unmodified source code for each tool is available at the links above.
+Upstream software retains its own licence requirements. Users and redistributors must comply with the applicable terms, including notice and corresponding-source obligations where required; source links alone may not be sufficient. No repository-wide licence is declared for this registry.
 
 ---
 
