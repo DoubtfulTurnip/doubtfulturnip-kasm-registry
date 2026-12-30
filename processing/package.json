@@ -16,7 +16,7 @@
   },
   "overrides": {
     "folder-hash": {
-      "minimatch": "11.0.22"
+      "minimatch": "11.0.25"
     }
   }
 }
