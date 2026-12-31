@@ -12,7 +12,7 @@
   "bugs": {},
   "devDependencies": {
     "folder-hash": "6.0.0",
-    "glob": "15.0.10"
+    "glob": "15.0.14"
   },
   "overrides": {
     "folder-hash": {
